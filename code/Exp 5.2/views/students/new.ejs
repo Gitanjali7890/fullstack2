@@ -1,0 +1,33 @@
+<%- include("../partials/header") %>
+
+<h1>Add New Student</h1>
+
+<% if (errors.length > 0) { %>
+  <div class="error-box">
+    <% errors.forEach(error => { %>
+      <p><%= error %></p>
+    <% }) %>
+  </div>
+<% } %>
+
+<form action="/students" method="POST" class="form-box">
+  <input
+    type="text"
+    name="name"
+    placeholder="Enter student name"
+    value="<%= oldData.name || '' %>"
+  />
+  
+  <input
+    type="number"
+    name="roll"
+    placeholder="Enter roll number"
+    value="<%= oldData.roll || '' %>"
+  />
+
+  <button type="submit" class="btn">Add Student</button>
+</form>
+
+<a href="/students" class="back-link">Back</a>
+
+<%- include("../partials/footer") %>
